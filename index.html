@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>放課後すもう大会</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css?v=3">
+</head>
+<body>
+
+<section id="titleScreen" class="screen active">
+  <img src="title.png" class="title-image" alt="放課後すもう大会">
+
+  <div class="rule-box">
+    放課後の紙相撲大会！<br>
+    「はっけよい、のこった！」で勝負開始。<br>
+    「ドン！」を連打して、相手を押し出そう！<br>強い押しの予告が出たら「はたき！」で反撃。
+  </div>
+
+  <button id="startBtn" class="big-btn">タップしてスタート</button>
+</section>
+
+<section id="gameScreen" class="screen">
+  <button id="titleBtn" class="title-btn">タイトルへ</button>
+
+  <div class="hud">
+    <div>ROUND <span id="roundText">1</span> / 8</div>
+    <div>敵 <span id="enemyText">河童</span></div>
+  </div>
+
+  <div class="battle-field">
+    <div id="eventText">はっけよい……</div>
+
+    <div id="ring">
+      <div id="player">
+        <img id="playerImg" src="hippo.png" alt="カバ">
+      </div>
+
+      <div id="enemy">
+        <img id="enemyImg" src="kappa.png" alt="敵">
+      </div>
+    </div>
+  </div>
+
+  <div class="button-area">
+    <button id="donBtn" class="sumo-btn">ドン！<small>連打で押す</small></button>
+    <button id="wazaBtn" class="waza-btn" disabled><span>はたき！</span><small id="wazaStatus">組んだら使用可</small></button>
+  </div>
+</section>
+
+<section id="resultScreen" class="screen">
+  <img class="result-image" src="result.png" alt="放課後の紙相撲大会を終えた紙力士たち">
+  <h1 class="result-heading">対戦結果</h1>
+  <p id="clearText">0人抜き</p>
+  <div id="resultStars" aria-label="星評価">★☆☆</div>
+  <h2 id="rankTitle">放課後小結</h2>
+
+  <div id="resultButtons" class="result-buttons" aria-hidden="true">
+    <button id="shareBtn" disabled>Xでシェア</button>
+    <button id="registerBtn" disabled>記録を登録</button>
+    <button id="retryBtn" disabled>もう1回遊ぶ</button>
+    <button id="homeBtn" disabled>カバゲーセンへ</button>
+  </div>
+</section>
+
+<audio id="bgm" src="bgm.mp3" loop preload="auto"></audio>
+<audio id="winSound" src="win.mp3" preload="auto"></audio>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="game.js?v=4"></script>
+<script defer src="../home/assets/js/stamp-auto.js?v=1"></script>
+</body>
+</html>
